@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inove Contadores | Contabilidade online em Brasília</title>
+<meta name="description" content="Contabilidade online em Brasília para MEI, empresas, médicos, startups, comércio, construção civil e academias. Abertura de empresa, troca de contador, folha e revisão tributária.">
+<meta name="theme-color" content="#18224F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2334489A'/%3E%3Cpath d='M20 46C22 31 31 19 45 13 43 28 35 40 20 46Z' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-feather" viewBox="0 0 64 64">
+    <path d="M14 52C17 33 29 17 50 9c-2 20-13 34-31 40" fill="currentColor"/>
+    <path d="M12 54 44 16" stroke="var(--spine, #fff)" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    <path d="M24 38l10 1M29 31l10 .5M34 25l8 0" stroke="var(--spine, #fff)" stroke-width="1.4" stroke-linecap="round" fill="none" opacity=".7"/>
+  </symbol>
+  <symbol id="i-wa" viewBox="0 0 32 32">
+    <path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6.3-.5v-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/>
+  </symbol>
+  <symbol id="i-check" viewBox="0 0 24 24">
+    <path d="M5 12.5 10 17 19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<!-- Trilha de tinta (desenhada pela pena conforme a rolagem) -->
+<svg class="trail" id="trail" aria-hidden="true">
+  <path class="trail__ghost" id="trailGhost"/>
+  <path class="trail__ink" id="trailInk"/>
+  <g id="trailMarks"></g>
+</svg>
+<div class="nib" id="nib" aria-hidden="true"><svg><use href="#i-feather"/></svg></div>
+
+<header class="top" id="top">
+  <div class="top__in">
+    <a class="brand" href="#inicio" aria-label="Inove Contadores, início">
+      <span class="brand__seal"><svg><use href="#i-feather"/></svg></span>
+      <span class="brand__name"><b>Inove</b><span>Contadores</span></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#livro">Serviços</a>
+      <a href="#fichario">Especialidades</a>
+      <a href="#agenda">Agenda fiscal</a>
+      <a href="#trocar">Trocar de contador</a>
+      <a href="#duvidas">Dúvidas</a>
+      <button class="btn btn--ink nav__cta" data-open-form>Falar com um contador</button>
+    </nav>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" id="inicio" data-mark="Início">
+  <div class="hero__ruling" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__place">Contabilidade online em Brasília, para todo o Brasil</p>
+      <h1 class="hero__title">
+        <span class="line"><span>Descomplique</span></span>
+        <span class="line"><span>o seu negócio.</span></span>
+      </h1>
+      <svg class="flourish" id="flourish" viewBox="0 0 640 110" aria-hidden="true">
+        <path id="flourishPath" d="M8 70 C 90 30, 170 96, 260 62 S 420 14, 500 52 C 560 80, 612 70, 628 40 C 640 18, 604 12, 590 36 C 578 58, 600 90, 632 96"/>
+      </svg>
+      <div class="quill" id="quill" aria-hidden="true"><svg><use href="#i-feather"/></svg></div>
+      <p class="hero__lead">Contadores especialistas respondem cada dúvida com calma, cuidam dos seus impostos, da folha e das notas, e você acompanha tudo pelo celular.</p>
+      <div class="hero__ctas">
+        <button class="btn btn--wa" data-open-form><svg><use href="#i-wa"/></svg>Quero falar com um contador</button>
+        <a class="btn btn--line" href="#livro">Ver o que fazemos</a>
+      </div>
+    </div>
+
+    <figure class="hero__media">
+      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=80" alt="Empresária sorrindo no escritório" width="1100" height="1300" fetchpriority="high">
+      <div class="entries" aria-label="Exemplo do acompanhamento mensal">
+        <p class="entries__head">Dezembro na sua área do cliente</p>
+        <ul>
+          <li><span class="tick"><svg><use href="#i-check"/></svg></span>Notas fiscais do mês conferidas</li>
+          <li><span class="tick"><svg><use href="#i-check"/></svg></span>Guia do DAS enviada no WhatsApp</li>
+          <li><span class="tick"><svg><use href="#i-check"/></svg></span>Folha e 13º calculados</li>
+          <li><span class="tick"><svg><use href="#i-check"/></svg></span>Pró-labore lançado</li>
+        </ul>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- LIVRO-RAZÃO DE SERVIÇOS -->
+<section class="ledger" id="livro" data-mark="Serviços">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Nosso livro-razão</h2>
+      <p>Em contabilidade, todo lançamento tem dois lados. Nos nossos serviços também: o que você manda para nós, e o que volta resolvido. Toque em uma linha para ver os detalhes.</p>
+    </div>
+
+    <div class="book" role="list">
+      <div class="book__cols" aria-hidden="true">
+        <span>Serviço</span><span>Você envia</span><span>Você recebe</span>
+      </div>
+      <!-- linhas geradas a partir do HTML abaixo -->
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">Abertura de empresa</span>
+          <span class="row__in">Seus documentos e a ideia do negócio</span>
+          <span class="row__out">CNPJ, inscrições e o melhor enquadramento</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Escolhemos com você o tipo de empresa e o regime tributário mais econômico para a sua atividade, cuidamos do registro, das inscrições e das licenças. Atendemos médicos e residentes, prestadores de serviço, comércio, startups e quem está saindo do MEI.</p></div></div>
+      </div>
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">Revisão tributária</span>
+          <span class="row__in">Suas notas e apurações anteriores</span>
+          <span class="row__out">Carga de impostos revisada e créditos identificados</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Revisamos o enquadramento, as alíquotas e os impostos pagos para reduzir a carga tributária dentro da lei. Se houver valor pago a mais, mostramos como recuperar.</p></div></div>
+      </div>
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">Assessoria trabalhista</span>
+          <span class="row__in">Admissões, ponto e afastamentos</span>
+          <span class="row__out">Folha, férias, 13º, rescisões e eSocial em dia</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Folha de pagamento para equipes com até 10 funcionários CLT, com um pequeno acréscimo por funcionário na mensalidade. Orientação prática para o dia a dia do seu RH, sem juridiquês.</p></div></div>
+      </div>
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">Regularização de empresa</span>
+          <span class="row__in">O CNPJ e as pendências que você conhece</span>
+          <span class="row__out">Certidões negativas e empresa regular de novo</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Levantamos débitos, declarações em atraso e cadastros desatualizados, e montamos um plano para colocar tudo em ordem, com parcelamentos quando fizer sentido.</p></div></div>
+      </div>
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">Consultoria financeira</span>
+          <span class="row__in">Sua movimentação e seus planos</span>
+          <span class="row__out">Números claros para decidir com segurança</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Melhorias que ficam no negócio pelos próximos anos: pró-labore e distribuição de lucros bem definidos, fluxo de caixa organizado e relatórios que você entende.</p></div></div>
+      </div>
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">MEI sem susto</span>
+          <span class="row__in">Suas vendas do mês</span>
+          <span class="row__out">Lembretes de obrigações e notas emitidas num só lugar</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Painel com lembretes do DAS e da declaração anual, emissão de notas fiscais de serviço e, quando o faturamento passa do limite, o desenquadramento de MEI para ME feito do jeito certo.</p></div></div>
+      </div>
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">Contabilidade online</span>
+          <span class="row__in">Extratos e notas pela internet</span>
+          <span class="row__out">Área exclusiva com seus documentos, sem custo extra</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Você controla tudo pela internet e guarda o arquivo digital da empresa na área do cliente, gratuitamente. Precisa de um documento antigo? Está lá.</p></div></div>
+      </div>
+      <div class="row" role="listitem">
+        <button class="row__btn" aria-expanded="false">
+          <span class="row__name">Pessoa física</span>
+          <span class="row__in">Informes de rendimentos e recibos</span>
+          <span class="row__out">Imposto de renda declarado sem malha fina</span>
+          <span class="row__plus" aria-hidden="true"></span>
+        </button>
+        <div class="row__more"><div><p>Declaração do imposto de renda, carnê-leão para profissionais autônomos e orientação sobre o que pode ser deduzido.</p></div></div>
+      </div>
+      <div class="book__total">
+        <span>Saldo para você</span>
+        <strong>Mais tempo para o seu negócio</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FICHÁRIO DE ESPECIALIDADES -->
+<section class="drawer" id="fichario" data-mark="Especialidades">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Cada ramo tem sua pasta</h2>
+      <p>Contabilidade especializada em nichos: quem conhece as regras do seu setor encontra economia onde o contador genérico nem olha.</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Especialidades">
+      <button role="tab" aria-selected="true" aria-controls="p-saude" id="t-saude">Médicos e clínicas</button>
+      <button role="tab" aria-selected="false" aria-controls="p-startup" id="t-startup" tabindex="-1">Startups</button>
+      <button role="tab" aria-selected="false" aria-controls="p-servicos" id="t-servicos" tabindex="-1">Prestadores de serviço</button>
+      <button role="tab" aria-selected="false" aria-controls="p-obra" id="t-obra" tabindex="-1">Construção civil</button>
+      <button role="tab" aria-selected="false" aria-controls="p-comercio" id="t-comercio" tabindex="-1">Comércio</button>
+      <button role="tab" aria-selected="false" aria-controls="p-academia" id="t-academia" tabindex="-1">Academias</button>
+    </div>
+
+    <div class="folders">
+      <article class="folder is-on" role="tabpanel" id="p-saude" aria-labelledby="t-saude">
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=1000&q=80" alt="Médico de jaleco e estetoscópio" loading="lazy">
+        <div class="folder__txt">
+          <h3>Médicos, clínicas e residentes</h3>
+          <p>Do primeiro CNPJ do residente à clínica com equipe: escolhemos o regime certo para quem atende por plantão, por convênio ou em consultório próprio.</p>
+          <ul>
+            <li>Abertura de empresa médica e equiparação hospitalar quando cabível</li>
+            <li>Carnê-leão para quem ainda atende como pessoa física</li>
+            <li>Pró-labore e distribuição de lucros entre sócios</li>
+          </ul>
+        </div>
+      </article>
+      <article class="folder" role="tabpanel" id="p-startup" aria-labelledby="t-startup" hidden>
+        <img src="https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1000&q=80" alt="Fundador apresentando ideias para a equipe de uma startup" loading="lazy">
+        <div class="folder__txt">
+          <h3>Startups</h3>
+          <p>Contabilidade da abertura até a manutenção, organizada para crescer: contrato social pensado para novos sócios e investidores, e números prontos para uma rodada.</p>
+          <ul>
+            <li>Estrutura societária e vesting com orientação contábil</li>
+            <li>Regime tributário revisado a cada fase de faturamento</li>
+            <li>Relatórios mensais para sócios e investidores</li>
+          </ul>
+        </div>
+      </article>
+      <article class="folder" role="tabpanel" id="p-servicos" aria-labelledby="t-servicos" hidden>
+        <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1000&q=80" alt="Duas profissionais conversando em uma reunião com notebook" loading="lazy">
+        <div class="folder__txt">
+          <h3>Prestadores de serviço</h3>
+          <p>Consultorias, agências, escritórios e profissionais liberais: você presta o serviço, nós cuidamos das notas, das guias e da conciliação bancária.</p>
+          <ul>
+            <li>Emissão de notas fiscais de serviço</li>
+            <li>Movimentação bancária conciliada todo mês</li>
+            <li>Emissão de guias com antecedência</li>
+          </ul>
+        </div>
+      </article>
+      <article class="folder" role="tabpanel" id="p-obra" aria-labelledby="t-obra" hidden>
+        <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1000&q=80" alt="Profissionais trabalhando em um canteiro de obras" loading="lazy">
+        <div class="folder__txt">
+          <h3>Construção civil</h3>
+          <p>O setor tem tributação com particularidades: retenções, matrícula de obra, folha de equipe de campo. Tratamos cada uma com cuidado.</p>
+          <ul>
+            <li>Retenções de INSS e ISS nas notas de obra</li>
+            <li>Gestão de folha de equipes de campo</li>
+            <li>Regularização de obras e certidões</li>
+          </ul>
+        </div>
+      </article>
+      <article class="folder" role="tabpanel" id="p-comercio" aria-labelledby="t-comercio" hidden>
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80" alt="Loja de roupas com araras organizadas" loading="lazy">
+        <div class="folder__txt">
+          <h3>Comércio</h3>
+          <p>Você cuida do balcão e do estoque; nós cuidamos da parte burocrática de quem vende todos os dias.</p>
+          <ul>
+            <li>Apuração de ICMS e Simples Nacional</li>
+            <li>Conferência de notas de entrada e saída</li>
+            <li>Folha de vendedores e comissões</li>
+          </ul>
+        </div>
+      </article>
+      <article class="folder" role="tabpanel" id="p-academia" aria-labelledby="t-academia" hidden>
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1000&q=80" alt="Área de musculação de uma academia" loading="lazy">
+        <div class="folder__txt">
+          <h3>Academias e estúdios</h3>
+          <p>Mensalidades recorrentes, professores contratados de formas diferentes e regras próprias do setor. Organizamos para você crescer sem passivo.</p>
+          <ul>
+            <li>Enquadramento correto da atividade</li>
+            <li>Contratação de professores e instrutores</li>
+            <li>Controle de receitas recorrentes</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDA FISCAL (DIAL) -->
+<section class="agenda" id="agenda" data-mark="Agenda fiscal">
+  <div class="wrap agenda__grid">
+    <div class="agenda__copy">
+      <h2>O mês do seu CNPJ</h2>
+      <p>Toda empresa vive num relógio de prazos. Escolha o seu regime e gire o mês: cada marcação é um compromisso que a Inove acompanha por você.</p>
+      <div class="regimes" role="radiogroup" aria-label="Regime tributário">
+        <button role="radio" aria-checked="false" data-regime="mei">MEI</button>
+        <button role="radio" aria-checked="true" data-regime="simples">Simples Nacional</button>
+        <button role="radio" aria-checked="false" data-regime="presumido">Lucro Presumido</button>
+      </div>
+      <div class="days" id="dayChips" aria-label="Dias com compromissos"></div>
+      <p class="agenda__note">Datas de referência. Vencimentos mudam com feriados e com a legislação; o calendário real da sua empresa é montado pela Inove.</p>
+    </div>
+
+    <div class="dial-wrap">
+      <div class="dial" id="dial">
+        <svg viewBox="0 0 400 400" id="dialSvg" aria-hidden="true">
+          <circle cx="200" cy="200" r="182" class="dial__rim"/>
+          <circle cx="200" cy="200" r="150" class="dial__inner"/>
+          <g id="dialTicks"></g>
+          <g id="dialHand" class="dial__hand">
+            <line x1="200" y1="56" x2="200" y2="8"/>
+            <circle cx="200" cy="56" r="4"/>
+          </g>
+        </svg>
+        <div class="dial__face" aria-live="polite">
+          <p class="dial__day" id="dialDay">Dia 20</p>
+          <ul class="dial__list" id="dialList"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TROCAR DE CONTADOR -->
+<section class="switch" id="trocar" data-mark="Trocar de contador">
+  <div class="wrap">
+    <div class="switch__top">
+      <div class="sec-head">
+        <h2>Trocar de contador sem trocar de dor de cabeça</h2>
+        <p>A mudança é mais simples do que parece. Você não precisa conversar com o contador atual: a Inove conduz a transição.</p>
+      </div>
+      <img class="switch__img" src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1000&q=80" alt="Aperto de mão fechando um acordo" loading="lazy">
+    </div>
+    <ol class="steps">
+      <li>
+        <span class="steps__n">1</span>
+        <h3>Conversa e diagnóstico</h3>
+        <p>Entendemos sua empresa, o regime atual e o que incomoda no atendimento de hoje.</p>
+      </li>
+      <li>
+        <span class="steps__n">2</span>
+        <h3>Proposta clara</h3>
+        <p>Mensalidade fechada, o que está incluso e o que muda no seu dia a dia, por escrito.</p>
+      </li>
+      <li>
+        <span class="steps__n">3</span>
+        <h3>Transição de documentos</h3>
+        <p>Solicitamos ao escritório anterior os livros, as declarações e os acessos necessários.</p>
+      </li>
+      <li>
+        <span class="steps__n">4</span>
+        <h3>Primeiro mês acompanhado</h3>
+        <p>Revisamos o que veio, corrigimos o que for preciso e entregamos o primeiro fechamento.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- CARTA ASSINADA -->
+<section class="letter" id="carta" data-mark="Atendimento">
+  <div class="wrap letter__grid">
+    <figure class="letter__img">
+      <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80" alt="Mão assinando um documento com caneta tinteiro" loading="lazy">
+    </figure>
+    <div class="paper">
+      <p class="paper__to">Para quem já cansou de contador que some,</p>
+      <p>a gente acredita que contabilidade boa é a que você entende. Por isso respondemos pelo WhatsApp, por telefone ou por videochamada, com o profissional que conhece a sua empresa, e não com um protocolo.</p>
+      <p>Seus documentos ficam guardados na sua área exclusiva, as guias chegam antes do vencimento, e cada dúvida recebe uma resposta cuidadosa. Nosso trabalho é deixar a parte chata do seu negócio simples, segura e prática.</p>
+      <ul class="paper__list">
+        <li>Atendimento por WhatsApp, telefone e videochamada</li>
+        <li>Área do cliente com arquivo digital gratuito</li>
+        <li>Especialistas no seu ramo de atuação</li>
+        <li>Respostas no mesmo dia útil</li>
+      </ul>
+      <p class="paper__bye">Com cuidado,</p>
+      <svg class="sign" id="sign" viewBox="0 0 420 120" aria-label="Assinatura Equipe Inove">
+        <path d="M14 84c20-46 36-62 44-54 9 9-16 56-6 58 12 2 22-40 34-38 10 2-4 30 6 30 9 0 14-22 24-22 9 0 2 20 12 20 12 0 18-30 30-30 10 0-2 26 10 26 14 0 22-40 40-40 14 0 6 32 22 32 18 0 32-34 54-34 16 0 10 26 28 26 22 0 40-14 64-24"/>
+        <path d="M60 100c80 6 190 4 320-10"/>
+      </svg>
+      <p class="paper__sig">Equipe Inove Contadores</p>
+    </div>
+  </div>
+</section>
+
+<!-- DÚVIDAS -->
+<section class="faq" id="duvidas" data-mark="Dúvidas">
+  <div class="wrap faq__grid">
+    <div class="sec-head">
+      <h2>Dúvidas frequentes</h2>
+      <p>Não achou a sua? Mande no WhatsApp: quem responde é um contador.</p>
+      <button class="btn btn--ink" data-open-form>Perguntar a um contador</button>
+    </div>
+    <div class="faq__list">
+      <details>
+        <summary>Sou MEI. Vale a pena ter contador?</summary>
+        <p>Vale quando você quer tranquilidade: oferecemos um painel com lembretes das obrigações e emissão de notas fiscais de serviço, tudo num só lugar. E acompanhamos o seu faturamento para avisar a hora de sair do MEI.</p>
+      </details>
+      <details>
+        <summary>Meu faturamento passou do limite do MEI. E agora?</summary>
+        <p>Fazemos o desenquadramento de MEI para ME, escolhemos o regime tributário mais vantajoso e regularizamos o que for necessário para você não pagar multa.</p>
+      </details>
+      <details>
+        <summary>Vocês fazem a folha de pagamento?</summary>
+        <p>Sim, para empresas com até 10 funcionários CLT mensalistas. Há um pequeno acréscimo por funcionário na mensalidade.</p>
+      </details>
+      <details>
+        <summary>Como funciona a contabilidade online?</summary>
+        <p>Você envia extratos e notas pela internet, acompanha tudo pela área exclusiva do cliente e fala com o seu contador pelo WhatsApp, telefone ou videochamada. A área de arquivo digital é gratuita.</p>
+      </details>
+      <details>
+        <summary>Atendem só em Brasília?</summary>
+        <p>Nosso escritório fica em Taguatinga Norte, no DF, mas como o atendimento é online, cuidamos de empresas de todo o Brasil.</p>
+      </details>
+      <details>
+        <summary>Quanto custa?</summary>
+        <p>Depende do regime, do volume de notas e do número de funcionários. Preencha a ficha rápida e receba uma proposta com mensalidade fechada.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FECHAMENTO -->
+<section class="close" id="fim" data-mark="Assinar">
+  <div class="wrap close__in">
+    <svg class="close__seal" aria-hidden="true"><use href="#i-feather"/></svg>
+    <h2>Assine embaixo de um ano mais tranquilo.</h2>
+    <p>Preencha a ficha em menos de um minuto e continue a conversa direto com um contador no WhatsApp.</p>
+    <button class="btn btn--wa btn--big" data-open-form><svg><use href="#i-wa"/></svg>Preencher minha ficha</button>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <a class="brand brand--light" href="#inicio" aria-label="Inove Contadores">
+        <span class="brand__seal"><svg><use href="#i-feather"/></svg></span>
+        <span class="brand__name"><b>Inove</b><span>Contadores</span></span>
+      </a>
+      <p>Sua empresa em boas mãos. Sempre inovando no atendimento.</p>
+    </div>
+    <div>
+      <h3>Escritório</h3>
+      <p>QNB 02, Lote 36<br>Taguatinga Norte, Brasília, DF<br>CEP 72465-410</p>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <p><a href="https://wa.me/556181878262" target="_blank" rel="noopener">WhatsApp (61) 8187-8262</a><br><a href="mailto:cliente@inovecontadores.com">cliente@inovecontadores.com</a></p>
+    </div>
+  </div>
+  <p class="foot__legal wrap">© 2026 Inove Contadores. Proposta de site desenvolvida pela Concept Agência.</p>
+</footer>
+
+<!-- BOTÃO FLUTUANTE -->
+<button class="float-wa" data-open-form aria-label="Chamar no WhatsApp">
+  <svg><use href="#i-wa"/></svg><span>Chamar no WhatsApp</span>
+</button>
+
+<!-- FORMULÁRIO: FICHA / COMPROVANTE -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="formTitle" hidden>
+  <div class="modal__veil" data-close></div>
+  <div class="modal__box">
+    <button class="modal__x" data-close aria-label="Fechar">×</button>
+
+    <div class="form" id="form">
+      <div class="form__ask">
+        <p class="form__count" id="formCount">Pergunta 1 de 6</p>
+        <h2 id="formTitle" class="form__q">Ficha de atendimento</h2>
+        <div class="form__opts" id="formOpts"></div>
+        <div class="form__nav">
+          <button class="link" id="formBack" type="button">Voltar</button>
+        </div>
+      </div>
+
+      <div class="receipt" id="receipt" aria-live="polite">
+        <div class="receipt__paper" id="paper">
+          <div class="receipt__head">
+            <span class="brand__seal"><svg><use href="#i-feather"/></svg></span>
+            <p><b>Inove Contadores</b><br>Ficha nº <span id="ticketNo">0000</span></p>
+          </div>
+          <ul class="receipt__lines" id="lines"></ul>
+          <div class="receipt__stamp" id="stamp" aria-hidden="true">
+            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54"/><circle cx="60" cy="60" r="46"/><path d="M38 61l15 14 30-32"/></svg>
+            <span>Conferido</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="done" id="done" hidden>
+      <div class="done__check"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="36"/><path d="M24 41l11 11 22-24"/></svg></div>
+      <h2 id="doneTitle">Ficha conferida!</h2>
+      <p id="doneText">Abrimos o WhatsApp com o seu resumo. Se a janela não abriu, use o botão abaixo.</p>
+      <div class="done__btns">
+        <a class="btn btn--wa" id="waAgain" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>Ir para o WhatsApp novamente</a>
+        <button class="btn btn--line" id="redo" type="button">Refazer formulário</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
