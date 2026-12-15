@@ -54,6 +54,37 @@
   };
   checks.forEach(c => c.addEventListener('change', updateSigns));
 
+  /* ---------- entradas suaves na rolagem ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    const groups = [
+      '.sec-head', '.signs__intro > h2', '.signs__intro > p', '.signs__panel',
+      '.book__cols', '.book .row', '.book__total', '.tabs', '.folders',
+      '.agenda__copy', '.dial-wrap', '.switch__top .sec-head', '.steps li',
+      '.paper', '.faq__list details', '.close__in > *', '.foot__grid > div'
+    ];
+    const imgs = ['.signs__img', '.switch__img', '.letter__img'];
+    const ro = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('in');
+      ro.unobserve(e.target);
+    }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    const seen = new Set();
+    groups.forEach(sel => $$(sel).forEach(el => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
+      const i = sibs.indexOf(el);
+      el.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's');
+      el.classList.add('rv');
+      ro.observe(el);
+    }));
+    imgs.forEach(sel => $$(sel).forEach(el => {
+      const box = el.tagName === 'IMG' ? el.parentElement : el;
+      box.classList.add('rv-img');
+      ro.observe(box);
+    }));
+  }
+
   /* ---------- livro-razão ---------- */
   $$('.row').forEach(row => {
     const b = $('.row__btn', row);
