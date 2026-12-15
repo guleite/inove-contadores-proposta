@@ -98,7 +98,7 @@ section{position:relative;padding-block:var(--sec)}
 .hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(40px,6vw,88px);align-items:center;width:100%}
 .hero__copy{position:relative}
 .hero__place{font-weight:600;color:var(--inove);font-size:var(--small);margin-bottom:22px}
-.hero__title{font-size:clamp(3rem,6.2vw,6.2rem);line-height:.94;letter-spacing:-.025em}
+.hero__title{font-size:clamp(3rem,5.6vw,5.6rem);line-height:.94;letter-spacing:-.025em}
 .hero__title .line{display:block;overflow:hidden;padding-bottom:.08em}
 .hero__title .line>span{display:inline-block;transform:translateY(105%);transition:transform 1s var(--ease)}
 .hero__title .line:nth-child(2)>span{transition-delay:.12s}
