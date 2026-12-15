@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=3">
+<link rel="stylesheet" href="css/style.css?v=4">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2334489A'/%3E%3Cpath d='M20 46C22 31 31 19 45 13 43 28 35 40 20 46Z' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -31,14 +31,6 @@
   </symbol>
 </svg>
 
-<!-- Trilha de tinta (desenhada pela pena conforme a rolagem) -->
-<svg class="trail" id="trail" aria-hidden="true">
-  <path class="trail__ghost" id="trailGhost"/>
-  <path class="trail__ink" id="trailInk"/>
-  <g id="trailMarks"></g>
-</svg>
-<div class="nib" id="nib" aria-hidden="true"><svg><use href="#i-feather"/></svg></div>
-
 <header class="top" id="top">
   <div class="top__in">
     <a class="brand" href="#inicio" aria-label="Inove Contadores, início">
@@ -46,9 +38,9 @@
       <span class="brand__name"><b>Inove</b><span>Contadores</span></span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#sinais">Diagnóstico</a>
       <a href="#livro">Serviços</a>
       <a href="#fichario">Especialidades</a>
-      <a href="#agenda">Agenda fiscal</a>
       <a href="#trocar">Trocar de contador</a>
       <a href="#duvidas">Dúvidas</a>
       <button class="btn btn--ink nav__cta" data-open-form>Falar com um contador</button>
@@ -60,28 +52,44 @@
 <main id="conteudo">
 
 <!-- HERO -->
-<section class="hero" id="inicio" data-mark="Início">
-  <div class="hero__ruling" aria-hidden="true"></div>
+<section class="hero" id="inicio">
+  <div class="hero__bg" aria-hidden="true">
+    <img src="https://images.unsplash.com/photo-1598383851503-1b815038b048?auto=format&fit=crop&w=2000&q=80" alt="" fetchpriority="high">
+  </div>
+
   <div class="wrap hero__grid">
     <div class="hero__copy">
-      <p class="hero__place">Contabilidade online em Brasília, para todo o Brasil</p>
+      <p class="hero__place"><span class="dot" aria-hidden="true"></span>Contabilidade online em Brasília, para todo o Brasil</p>
       <h1 class="hero__title">
         <span class="line"><span>Descomplique</span></span>
         <span class="line"><span>o seu negócio.</span></span>
       </h1>
-      <svg class="flourish" id="flourish" viewBox="0 0 640 110" aria-hidden="true">
-        <path id="flourishPath" d="M8 70 C 90 30, 170 96, 260 62 S 420 14, 500 52 C 560 80, 612 70, 628 40 C 640 18, 604 12, 590 36 C 578 58, 600 90, 632 96"/>
-      </svg>
-      <div class="quill" id="quill" aria-hidden="true"><svg><use href="#i-feather"/></svg></div>
-      <p class="hero__lead">Contadores especialistas respondem cada dúvida com calma, cuidam dos seus impostos, da folha e das notas, e você acompanha tudo pelo celular.</p>
-      <div class="hero__ctas">
-        <button class="btn btn--wa" data-open-form><svg><use href="#i-wa"/></svg>Quero falar com um contador</button>
-        <a class="btn btn--line" href="#livro">Ver o que fazemos</a>
+      <p class="hero__lead">Impostos, folha, notas e prazos nas mãos de contadores especialistas no seu setor. Você acompanha tudo pelo celular e fala com quem entende da sua empresa.</p>
+
+      <div class="qual" role="group" aria-labelledby="qualQ">
+        <p class="qual__q" id="qualQ">Comece por aqui. Você é:</p>
+        <div class="qual__opts">
+          <button type="button" data-preset='{"perfil":"Sou MEI"}'>Sou MEI</button>
+          <button type="button" data-preset='{"perfil":"Tenho empresa (ME, EPP ou LTDA)"}'>Tenho empresa</button>
+          <button type="button" data-preset='{"perfil":"Sou profissional liberal","ramo":"Saúde (médicos e clínicas)"}'>Sou da área da saúde</button>
+          <button type="button" data-preset='{"perfil":"Ainda vou abrir minha empresa","precisa":"Abrir empresa"}'>Vou abrir empresa</button>
+        </div>
+        <p class="qual__note">Leva menos de um minuto. Quem responde no WhatsApp é um contador.</p>
       </div>
     </div>
 
-    <figure class="hero__media">
-      <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=1100&q=80" alt="Empresária sorrindo no escritório" width="1100" height="1300" fetchpriority="high">
+    <div class="hero__side">
+      <svg class="seal" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="sealPath" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+        <circle cx="100" cy="100" r="97" class="seal__ring"/>
+        <circle cx="100" cy="100" r="64" class="seal__dash"/>
+        <g class="seal__spin">
+          <text><textPath href="#sealPath" textLength="498" lengthAdjust="spacing">INOVE CONTADORES • CONTABILIDADE ONLINE • BRASÍLIA DF •</textPath></text>
+        </g>
+        <circle cx="100" cy="100" r="50" class="seal__core"/>
+        <use href="#i-feather" x="70" y="70" width="60" height="60" class="seal__feather"/>
+      </svg>
+
       <div class="entries" aria-label="Exemplo do acompanhamento mensal">
         <p class="entries__head">Dezembro na sua área do cliente</p>
         <ul>
@@ -91,12 +99,59 @@
           <li><span class="tick"><svg><use href="#i-check"/></svg></span>Pró-labore lançado</li>
         </ul>
       </div>
-    </figure>
+    </div>
+  </div>
+
+  <ul class="trust wrap" aria-label="Por que a Inove">
+    <li><b>Contador de verdade</b>Atendimento humano por WhatsApp, telefone e vídeo</li>
+    <li><b>Área do cliente</b>Arquivo digital da empresa sem custo extra</li>
+    <li><b>Seis especialidades</b>Saúde, startups, serviços, obras, comércio e academias</li>
+    <li><b>Todo o Brasil</b>Escritório no DF, atendimento 100% online</li>
+  </ul>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Médicos e clínicas</span><svg><use href="#i-feather"/></svg><span>Startups</span><svg><use href="#i-feather"/></svg><span>Prestadores de serviço</span><svg><use href="#i-feather"/></svg><span>Construção civil</span><svg><use href="#i-feather"/></svg><span>Comércio</span><svg><use href="#i-feather"/></svg><span>Academias</span><svg><use href="#i-feather"/></svg><span>MEI</span><svg><use href="#i-feather"/></svg>
+      <span>Médicos e clínicas</span><svg><use href="#i-feather"/></svg><span>Startups</span><svg><use href="#i-feather"/></svg><span>Prestadores de serviço</span><svg><use href="#i-feather"/></svg><span>Construção civil</span><svg><use href="#i-feather"/></svg><span>Comércio</span><svg><use href="#i-feather"/></svg><span>Academias</span><svg><use href="#i-feather"/></svg><span>MEI</span><svg><use href="#i-feather"/></svg>
+    </div>
+  </div>
+</section>
+
+<!-- SINAIS: diagnóstico de contador -->
+<section class="signs" id="sinais">
+  <div class="wrap signs__grid">
+    <div class="signs__intro">
+      <h2>Seu contador já deu sinais. Quantos você reconhece?</h2>
+      <p>Marque o que acontece hoje na sua empresa. É rápido e mostra se o atendimento que você paga está trabalhando a seu favor.</p>
+      <figure class="signs__img">
+        <img src="https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=1000&q=80" alt="Guias de impostos, calculadora e café sobre a mesa" loading="lazy">
+      </figure>
+    </div>
+
+    <div class="signs__panel">
+      <div class="checks" role="group" aria-label="Sinais de alerta">
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>A guia de imposto chega no dia do vencimento, ou depois</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Uma dúvida simples leva dias para ser respondida</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Ninguém nunca explicou por que você paga esse valor de imposto</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Você não sabe se o seu regime tributário é o mais econômico</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Já pagou multa por atraso de declaração ou obrigação</span></label>
+        <label class="check"><input type="checkbox"><span class="check__box" aria-hidden="true"></span><span>Precisa pedir o mesmo documento várias vezes</span></label>
+      </div>
+
+      <div class="meter" aria-live="polite">
+        <div class="meter__top">
+          <p class="meter__count"><b id="signCount">0</b> de 6 sinais</p>
+          <p class="meter__verdict" id="signVerdict">Marque o que acontece com você.</p>
+        </div>
+        <div class="meter__bar"><span id="signBar"></span></div>
+        <button class="btn btn--wa" id="signCta" data-preset='{"precisa":"Trocar de contador"}'><svg><use href="#i-wa"/></svg>Quero um contador que responde</button>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- LIVRO-RAZÃO DE SERVIÇOS -->
-<section class="ledger" id="livro" data-mark="Serviços">
+<section class="ledger" id="livro">
   <div class="wrap">
     <div class="sec-head">
       <h2>Nosso livro-razão</h2>
@@ -189,7 +244,7 @@
 </section>
 
 <!-- FICHÁRIO DE ESPECIALIDADES -->
-<section class="drawer" id="fichario" data-mark="Especialidades">
+<section class="drawer" id="fichario">
   <div class="wrap">
     <div class="sec-head">
       <h2>Cada ramo tem sua pasta</h2>
@@ -216,6 +271,7 @@
             <li>Carnê-leão para quem ainda atende como pessoa física</li>
             <li>Pró-labore e distribuição de lucros entre sócios</li>
           </ul>
+          <button class="btn btn--wa folder__cta" data-preset='{"ramo":"Saúde (médicos e clínicas)"}'><svg><use href="#i-wa"/></svg>Falar com especialista em saúde</button>
         </div>
       </article>
       <article class="folder" role="tabpanel" id="p-startup" aria-labelledby="t-startup" hidden>
@@ -228,6 +284,7 @@
             <li>Regime tributário revisado a cada fase de faturamento</li>
             <li>Relatórios mensais para sócios e investidores</li>
           </ul>
+          <button class="btn btn--wa folder__cta" data-preset='{"ramo":"Startup e tecnologia"}'><svg><use href="#i-wa"/></svg>Falar com especialista em startups</button>
         </div>
       </article>
       <article class="folder" role="tabpanel" id="p-servicos" aria-labelledby="t-servicos" hidden>
@@ -240,6 +297,7 @@
             <li>Movimentação bancária conciliada todo mês</li>
             <li>Emissão de guias com antecedência</li>
           </ul>
+          <button class="btn btn--wa folder__cta" data-preset='{"ramo":"Prestação de serviços"}'><svg><use href="#i-wa"/></svg>Falar com especialista em serviços</button>
         </div>
       </article>
       <article class="folder" role="tabpanel" id="p-obra" aria-labelledby="t-obra" hidden>
@@ -252,6 +310,7 @@
             <li>Gestão de folha de equipes de campo</li>
             <li>Regularização de obras e certidões</li>
           </ul>
+          <button class="btn btn--wa folder__cta" data-preset='{"ramo":"Construção civil"}'><svg><use href="#i-wa"/></svg>Falar com especialista em obras</button>
         </div>
       </article>
       <article class="folder" role="tabpanel" id="p-comercio" aria-labelledby="t-comercio" hidden>
@@ -264,6 +323,7 @@
             <li>Conferência de notas de entrada e saída</li>
             <li>Folha de vendedores e comissões</li>
           </ul>
+          <button class="btn btn--wa folder__cta" data-preset='{"ramo":"Comércio"}'><svg><use href="#i-wa"/></svg>Falar com especialista em comércio</button>
         </div>
       </article>
       <article class="folder" role="tabpanel" id="p-academia" aria-labelledby="t-academia" hidden>
@@ -276,6 +336,7 @@
             <li>Contratação de professores e instrutores</li>
             <li>Controle de receitas recorrentes</li>
           </ul>
+          <button class="btn btn--wa folder__cta" data-preset='{"ramo":"Academia e bem-estar"}'><svg><use href="#i-wa"/></svg>Falar com especialista em academias</button>
         </div>
       </article>
     </div>
@@ -283,7 +344,7 @@
 </section>
 
 <!-- AGENDA FISCAL (DIAL) -->
-<section class="agenda" id="agenda" data-mark="Agenda fiscal">
+<section class="agenda" id="agenda">
   <div class="wrap agenda__grid">
     <div class="agenda__copy">
       <h2>O mês do seu CNPJ</h2>
@@ -318,7 +379,7 @@
 </section>
 
 <!-- TROCAR DE CONTADOR -->
-<section class="switch" id="trocar" data-mark="Trocar de contador">
+<section class="switch" id="trocar">
   <div class="wrap">
     <div class="switch__top">
       <div class="sec-head">
@@ -353,7 +414,7 @@
 </section>
 
 <!-- CARTA ASSINADA -->
-<section class="letter" id="carta" data-mark="Atendimento">
+<section class="letter" id="carta">
   <div class="wrap letter__grid">
     <figure class="letter__img">
       <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1000&q=80" alt="Mão assinando um documento com caneta tinteiro" loading="lazy">
@@ -379,7 +440,7 @@
 </section>
 
 <!-- DÚVIDAS -->
-<section class="faq" id="duvidas" data-mark="Dúvidas">
+<section class="faq" id="duvidas">
   <div class="wrap faq__grid">
     <div class="sec-head">
       <h2>Dúvidas frequentes</h2>
@@ -416,7 +477,8 @@
 </section>
 
 <!-- FECHAMENTO -->
-<section class="close" id="fim" data-mark="Assinar">
+<section class="close" id="fim">
+  <div class="close__bg" aria-hidden="true"><img src="https://images.unsplash.com/photo-1749092042994-618ea2d25c87?auto=format&fit=crop&w=2000&q=75" alt="" loading="lazy"></div>
   <div class="wrap close__in">
     <svg class="close__seal" aria-hidden="true"><use href="#i-feather"/></svg>
     <h2>Assine embaixo de um ano mais tranquilo.</h2>
@@ -496,6 +558,6 @@
   </div>
 </div>
 
-<script src="js/main.js?v=3"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>
