@@ -18,19 +18,17 @@
     burger.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
     nav.classList.toggle('is-open', open);
     document.body.classList.toggle('lock', open);
+    top.classList.toggle('menu-open', open);
   };
   burger.addEventListener('click', () => setMenu(burger.getAttribute('aria-expanded') !== 'true'));
   $$('a, button', nav).forEach(el => el.addEventListener('click', () => setMenu(false)));
 
-  /* ---------- hero: entrada orquestrada ---------- */
-  const entries = $$('.entries li');
-  const start = () => {
-    document.body.classList.add('is-ready');
-    entries.forEach((li, i) => setTimeout(() => li.classList.add('is-done'), reduce ? 0 : 1500 + 380 * i));
-  };
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(start); else addEventListener('load', start);
+  /* ---------- entrada da hero ---------- */
+  const ready = () => document.body.classList.add('is-ready');
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(ready); else addEventListener('load', ready);
+  setTimeout(ready, 1500);
 
-  /* ---------- sinais de alerta ---------- */
+  /* ---------- diagnóstico ---------- */
   const checks = $$('.check input');
   const signCount = $('#signCount');
   const verdict = $('#signVerdict');
@@ -44,25 +42,113 @@
     'Cinco sinais. Está na hora de trocar.',
     'Todos os sinais. A Inove faz a transição por você.'
   ];
-  const COLORS = ['#C9A86A', '#C9A86A', '#C9A86A', '#D9822B', '#D9822B', '#C2392F', '#C2392F'];
-  const updateSigns = () => {
-    const n = checks.filter(c => c.checked).length;
+  const COLORS = ['#C9A05A', '#C9A05A', '#C9A05A', '#B9792F', '#B9792F', '#9C4A2C', '#9C4A2C'];
+  checks.forEach(c => c.addEventListener('change', () => {
+    const n = checks.filter(x => x.checked).length;
     signCount.textContent = n;
     verdict.textContent = VERDICTS[n];
     bar.style.width = (n / 6 * 100) + '%';
     bar.style.backgroundColor = COLORS[n];
+  }));
+
+  /* ---------- carrossel de serviços ---------- */
+  const track = $('#track');
+  const prev = $('#prevCard');
+  const next = $('#nextCard');
+  const step1 = () => { const c = $('.card', track); return c ? c.getBoundingClientRect().width + 20 : 300; };
+  const syncArrows = () => {
+    prev.disabled = track.scrollLeft < 8;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
   };
-  checks.forEach(c => c.addEventListener('change', updateSigns));
+  prev.addEventListener('click', () => track.scrollBy({ left: -step1() }));
+  next.addEventListener('click', () => track.scrollBy({ left: step1() }));
+  track.addEventListener('scroll', syncArrows, { passive: true });
+  addEventListener('resize', syncArrows);
+  syncArrows();
+
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine) {
+    const drag = $('#drag');
+    let down = false, moved = false, sx = 0, sl = 0;
+    track.addEventListener('pointerenter', () => drag.classList.add('is-on'));
+    track.addEventListener('pointerleave', () => { drag.classList.remove('is-on'); end(); });
+    track.addEventListener('pointermove', e => {
+      drag.style.left = e.clientX + 'px';
+      drag.style.top = e.clientY + 'px';
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (Math.abs(dx) > 5) { moved = true; track.classList.add('is-drag'); }
+      if (moved) track.scrollLeft = sl - dx;
+    });
+    track.addEventListener('pointerdown', e => {
+      if (e.button !== 0 || e.target.closest('button')) return;
+      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    const end = () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        const w = step1();
+        const target = Math.round(track.scrollLeft / w) * w;
+        track.classList.remove('is-drag');
+        track.scrollTo({ left: target });
+      }
+    };
+    addEventListener('pointerup', end);
+    $$('.card__go', track).forEach(b => {
+      b.addEventListener('pointerenter', () => drag.classList.remove('is-on'));
+      b.addEventListener('pointerleave', () => drag.classList.add('is-on'));
+    });
+  }
+
+  /* ---------- agenda fiscal ---------- */
+  const AGENDA = {
+    mei: [
+      ['DAS-MEI (INSS e ISS ou ICMS)', 'Mensal', 'Dia 20'],
+      ['Relatório mensal de receitas', 'Mensal', 'Dia 20'],
+      ['DASN-SIMEI, declaração anual', 'Anual', '31 de maio']
+    ],
+    simples: [
+      ['DAS do Simples Nacional', 'Mensal', 'Dia 20'],
+      ['FGTS Digital', 'Mensal', 'Dia 20'],
+      ['INSS da folha (DCTFWeb)', 'Mensal', 'Dia 20'],
+      ['DEFIS, declaração anual', 'Anual', '31 de março'],
+      ['13º salário, segunda parcela', 'Anual', '20 de dezembro']
+    ],
+    presumido: [
+      ['EFD-Reinf', 'Mensal', 'Dia 15'],
+      ['INSS (DCTFWeb), FGTS e IRRF', 'Mensal', 'Dia 20'],
+      ['PIS e COFINS', 'Mensal', 'Dia 25'],
+      ['IRPJ e CSLL', 'Trimestral', 'Fim do mês seguinte'],
+      ['ECD e ECF', 'Anual', 'Junho e julho']
+    ]
+  };
+  const REGIME_NAME = { mei: 'Sou MEI', simples: 'Tenho empresa (ME, EPP ou LTDA)', presumido: 'Tenho empresa (ME, EPP ou LTDA)' };
+  const rowsEl = $('#agendaRows');
+  const renderAgenda = (reg) => {
+    rowsEl.innerHTML = AGENDA[reg].map((r, i) => `
+      <div class="trow" role="row" style="--d:${(i * 0.06).toFixed(2)}s">
+        <span class="trow__name" role="cell">${r[0]}</span>
+        <span class="trow__freq" role="cell">${r[1]}</span>
+        <span class="trow__date" role="cell">${r[2]}</span>
+        <button class="trow__go" role="cell" aria-label="Falar com um contador sobre ${r[0]}"><svg><use href="#i-arrow"/></svg></button>
+      </div>`).join('');
+    $$('.trow__go', rowsEl).forEach(b => b.addEventListener('click', () => openModal({ perfil: REGIME_NAME[reg] })));
+  };
+  $$('[data-regime]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-regime]').forEach(x => x.setAttribute('aria-checked', x === b));
+    renderAgenda(b.dataset.regime);
+  }));
+  renderAgenda('simples');
 
   /* ---------- entradas suaves na rolagem ---------- */
   if (!reduce && 'IntersectionObserver' in window) {
     const groups = [
-      '.sec-head', '.signs__intro > h2', '.signs__intro > p', '.signs__panel',
-      '.book__cols', '.book .row', '.book__total', '.tabs', '.folders',
-      '.agenda__copy', '.dial-wrap', '.switch__top .sec-head', '.steps li',
-      '.paper', '.faq__list details', '.close__in > *', '.foot__grid > div'
+      '.about__grid > *', '.services__head > *', '.card', '.signs__intro > *', '.check',
+      '.head-row > *', '.niche', '.steps li', '.table', '.faq__grid > div:first-child > *',
+      '.faq__list details', '.close__in > *', '.foot__grid > div'
     ];
-    const imgs = ['.signs__img', '.switch__img', '.letter__img'];
+    const imgs = ['.about__media'];
     const ro = new IntersectionObserver(es => es.forEach(e => {
       if (!e.isIntersecting) return;
       e.target.classList.add('in');
@@ -73,161 +159,11 @@
       if (seen.has(el)) return;
       seen.add(el);
       const sibs = [...el.parentElement.children].filter(c => c.matches(sel));
-      const i = sibs.indexOf(el);
-      el.style.setProperty('--d', Math.min(i, 6) * 0.08 + 's');
+      el.style.setProperty('--d', Math.min(sibs.indexOf(el), 6) * 0.08 + 's');
       el.classList.add('rv');
       ro.observe(el);
     }));
-    imgs.forEach(sel => $$(sel).forEach(el => {
-      const box = el.tagName === 'IMG' ? el.parentElement : el;
-      box.classList.add('rv-img');
-      ro.observe(box);
-    }));
-  }
-
-  /* ---------- livro-razão ---------- */
-  $$('.row').forEach(row => {
-    const b = $('.row__btn', row);
-    b.addEventListener('click', () => {
-      const open = !row.classList.contains('is-open');
-      row.classList.toggle('is-open', open);
-      b.setAttribute('aria-expanded', open);
-    });
-  });
-
-  /* ---------- fichário ---------- */
-  const tabs = $$('[role="tab"]');
-  const selectTab = (tab) => {
-    tabs.forEach(t => {
-      const on = t === tab;
-      t.setAttribute('aria-selected', on);
-      t.tabIndex = on ? 0 : -1;
-      const p = document.getElementById(t.getAttribute('aria-controls'));
-      p.hidden = !on;
-      p.classList.toggle('is-in', on);
-    });
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => selectTab(t));
-    t.addEventListener('keydown', e => {
-      const dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (!dir) return;
-      const n = tabs[(i + dir + tabs.length) % tabs.length];
-      selectTab(n); n.focus();
-    });
-  });
-
-  /* ---------- agenda fiscal ---------- */
-  const AGENDA = {
-    mei: {
-      annual: 'DASN-SIMEI, a declaração anual do MEI, até 31 de maio.',
-      days: [
-        { d: 2, label: 'Dia 2', items: ['Você envia as notas do mês pela área do cliente'] },
-        { d: 12, label: 'Dia 12', items: ['A Inove manda a guia do DAS-MEI no seu WhatsApp'] },
-        { d: 20, label: 'Dia 20', items: ['DAS-MEI: INSS e ISS ou ICMS em guia única', 'Relatório mensal de receitas conferido'] }
-      ]
-    },
-    simples: {
-      annual: 'DEFIS até 31 de março e informe de rendimentos dos sócios.',
-      days: [
-        { d: 2, label: 'Dia 2', items: ['Você envia extratos e notas pela área do cliente'] },
-        { d: 6, label: '5º dia útil', items: ['Pagamento dos salários da equipe'] },
-        { d: 12, label: 'Dia 12', items: ['Guias conferidas chegam no seu WhatsApp'] },
-        { d: 20, label: 'Dia 20', items: ['DAS do Simples Nacional', 'FGTS Digital', 'INSS da folha (DCTFWeb)'] }
-      ]
-    },
-    presumido: {
-      annual: 'ECD e ECF no meio do ano, entregues pela Inove.',
-      days: [
-        { d: 2, label: 'Dia 2', items: ['Você envia extratos e notas pela área do cliente'] },
-        { d: 6, label: '5º dia útil', items: ['Pagamento dos salários da equipe'] },
-        { d: 15, label: 'Dia 15', items: ['EFD-Reinf transmitida'] },
-        { d: 20, label: 'Dia 20', items: ['INSS da folha (DCTFWeb)', 'FGTS Digital', 'IRRF retido'] },
-        { d: 25, label: 'Dia 25', items: ['PIS e COFINS'] },
-        { d: 30, label: 'Último dia útil', items: ['IRPJ e CSLL, ao fechar cada trimestre'] }
-      ]
-    }
-  };
-  const NS = 'http://www.w3.org/2000/svg';
-  const ticksG = $('#dialTicks');
-  const hand = $('#dialHand');
-  const dayEl = $('#dialDay');
-  const listEl = $('#dialList');
-  const face = $('.dial__face');
-  const chips = $('#dayChips');
-  const ang = (d) => ((d - 1) / 31) * 360;
-  const polar = (r, a) => { const rad = (a - 90) * Math.PI / 180; return [200 + r * Math.cos(rad), 200 + r * Math.sin(rad)]; };
-
-  for (let d = 1; d <= 31; d++) {
-    const major = d === 1 || d % 5 === 0;
-    const [x1, y1] = polar(major ? 156 : 162, ang(d));
-    const [x2, y2] = polar(172, ang(d));
-    const l = document.createElementNS(NS, 'line');
-    Object.entries({ x1, y1, x2, y2 }).forEach(([k, v]) => l.setAttribute(k, v.toFixed(1)));
-    l.setAttribute('class', 'dial__tick' + (major ? ' major' : ''));
-    ticksG.appendChild(l);
-  }
-  const dotsG = document.createElementNS(NS, 'g');
-  ticksG.after(dotsG);
-
-  let regime = 'simples';
-  let handRot = 0;
-  let annualEl = document.createElement('p');
-  annualEl.className = 'agenda__annual';
-  chips.after(annualEl);
-
-  const selectDay = (entry, animate = true) => {
-    const target = ang(entry.d);
-    let delta = ((target - (handRot % 360)) + 360) % 360;
-    handRot += delta;
-    hand.style.transform = `rotate(${handRot}deg)`;
-    dayEl.textContent = entry.label;
-    listEl.innerHTML = entry.items.map(i => `<li>${i}</li>`).join('');
-    if (animate) { face.classList.remove('swap'); void face.offsetWidth; face.classList.add('swap'); }
-    $$('.dial__dot', dotsG).forEach(c => c.classList.toggle('is-sel', +c.dataset.d === entry.d));
-    $$('.dial__ring', dotsG).forEach(c => c.classList.toggle('is-sel', +c.dataset.d === entry.d));
-    $$('button', chips).forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === entry.d));
-  };
-
-  const renderRegime = () => {
-    const data = AGENDA[regime];
-    dotsG.innerHTML = '';
-    chips.innerHTML = '';
-    data.days.forEach(entry => {
-      const [cx, cy] = polar(186, ang(entry.d));
-      const ring = document.createElementNS(NS, 'circle');
-      ring.setAttribute('cx', cx); ring.setAttribute('cy', cy); ring.setAttribute('r', 17);
-      ring.setAttribute('class', 'dial__ring'); ring.dataset.d = entry.d;
-      const dot = document.createElementNS(NS, 'circle');
-      dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('r', 10);
-      dot.setAttribute('class', 'dial__dot'); dot.dataset.d = entry.d;
-      dot.addEventListener('click', () => selectDay(entry));
-      dotsG.append(ring, dot);
-      const b = document.createElement('button');
-      b.type = 'button'; b.textContent = entry.label; b.dataset.d = entry.d;
-      b.addEventListener('click', () => selectDay(entry));
-      chips.appendChild(b);
-    });
-    annualEl.innerHTML = `<b>No ano:</b> ${data.annual}`;
-    selectDay(data.days.find(e => e.d === 20) || data.days[0]);
-  };
-  $$('[data-regime]').forEach(b => b.addEventListener('click', () => {
-    regime = b.dataset.regime;
-    $$('[data-regime]').forEach(x => x.setAttribute('aria-checked', x === b));
-    renderRegime();
-  }));
-  renderRegime();
-
-  /* ---------- assinatura da carta ---------- */
-  const signPaths = $$('#sign path');
-  signPaths.forEach(p => { const L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = reduce ? 0 : L; });
-  if (!reduce && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      signPaths.forEach((p, i) => { p.style.transition = `stroke-dashoffset ${i ? .7 : 2.2}s ${i ? 2.1 : .1}s cubic-bezier(.45,.1,.3,1)`; p.style.strokeDashoffset = 0; });
-      io.disconnect();
-    }), { threshold: .6 });
-    io.observe($('#sign'));
+    imgs.forEach(sel => $$(sel).forEach(el => { el.classList.add('rv-img'); ro.observe(el); }));
   }
 
   /* ---------- formulário em forma de comprovante ---------- */
@@ -246,6 +182,7 @@
   const qEl = $('#formTitle');
   const optsEl = $('#formOpts');
   const backBtn = $('#formBack');
+  const progEl = $('#formProg');
   const linesEl = $('#lines');
   const stamp = $('#stamp');
   const ticketEl = $('#ticketNo');
@@ -270,6 +207,7 @@
     const s = STEPS[step];
     const vis = visible();
     countEl.textContent = `Pergunta ${vis.indexOf(s) + 1} de ${vis.length}`;
+    progEl.style.width = ((vis.indexOf(s) + 1) / vis.length * 100) + '%';
     qEl.textContent = s.q;
     backBtn.hidden = nextOpen(step - 1, -1) < 0;
     optsEl.style.animation = 'none'; void optsEl.offsetWidth; optsEl.style.animation = '';
@@ -277,7 +215,7 @@
       optsEl.innerHTML = `
         <div class="field"><label for="fNome">Seu nome</label><input id="fNome" autocomplete="name" placeholder="Como podemos te chamar?" value="${answers.nome || ''}"></div>
         <div class="field"><label for="fWa">Seu WhatsApp</label><input id="fWa" inputmode="tel" autocomplete="tel" placeholder="(61) 99999-9999" value="${answers.whats || ''}"><p class="err" id="fErr" role="alert"></p></div>
-        <button class="btn btn--wa form__send" id="fSend" type="button"><svg><use href="#i-wa"/></svg>Conferir e enviar</button>`;
+        <button class="pill pill--wa form__send" id="fSend" type="button"><svg><use href="#i-wa"/></svg>Conferir e enviar</button>`;
       const wa = $('#fWa');
       wa.addEventListener('input', () => {
         let v = wa.value.replace(/\D/g, '').slice(0, 11);
@@ -373,7 +311,7 @@
     lastFocus && lastFocus.focus();
   };
   $$('[data-open-form]').forEach(b => b.addEventListener('click', () => openModal()));
-  $$('[data-preset]').forEach(b => b.addEventListener('click', () => openModal(JSON.parse(b.dataset.preset))));
+  $$('[data-preset]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); openModal(JSON.parse(b.dataset.preset)); }));
   $$('[data-close]', modal).forEach(b => b.addEventListener('click', closeModal));
   document.addEventListener('keydown', e => {
     if (modal.hidden) return;
