@@ -91,9 +91,9 @@ svg{width:1em;height:1em;flex:none}
 
 /* ---------- hero ---------- */
 .hero{padding:14px}
-.hero__panel{position:relative;overflow:hidden;border-radius:var(--r-xl);background:radial-gradient(900px 600px at 78% 30%,#8A6A55 0%,transparent 62%),var(--brown);min-height:calc(100vh - 28px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:150px;isolation:isolate}
+.hero__panel{position:relative;overflow:hidden;border-radius:var(--r-xl);background:radial-gradient(900px 600px at 78% 30%,#8A6A55 0%,transparent 62%),var(--brown);min-height:max(calc(100vh - 28px),860px);display:flex;flex-direction:column;justify-content:flex-end;padding-top:150px;isolation:isolate}
 .hero__photo{position:absolute;inset:0 0 0 auto;width:56%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 38%);mask-image:linear-gradient(90deg,transparent 0,#000 38%)}
-.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 16%;transform:scale(1.08);transition:transform 2.4s var(--ease);filter:saturate(.85) contrast(1.02)}
+.hero__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:scale(1.08);transition:transform 2.4s var(--ease);filter:saturate(.85) contrast(1.02)}
 .is-ready .hero__photo img{transform:none}
 .hero__photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(74,52,40,.82) 0%,rgba(74,52,40,0) 42%)}
 .hero__in{max-width:var(--wrap);width:100%;margin:0 auto;padding-inline:var(--pad);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,5vw,72px);align-items:end}
